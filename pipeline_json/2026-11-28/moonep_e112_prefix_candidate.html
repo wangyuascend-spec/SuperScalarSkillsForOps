@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoonEP · E112 Prefix 优化候选</title><style>
+body{margin:0;color:#183336;background:#f3f6f5;font:16px/1.65 system-ui,sans-serif}main{max-width:960px;margin:auto;background:white;padding:clamp(22px,5vw,56px)}h2{font-size:21px;margin-top:32px}h1{line-height:1.22}table{border-collapse:collapse;width:100%}td,th{padding:9px;text-align:right;border-bottom:1px solid #d8e2df}td:first-child,th:first-child{text-align:left}th{background:#eef4f2}a{color:#175b61}.scroll{overflow:auto}
+</style><main><p>MoonEP · PyPTO !1118 · 2026-11-28</p><h1>将长前缀行分给多个 AIV，整迁专家直接定位</h1>
+<p>本地候选通过 22 项 CPU 测试。两种网络规模、三种路由、四个 rank 的五份整数输出，CPU 回放均与同一输入已保存的原版 DSL 真机输出摘要一致。环境 0 的 SSH 端口未连通，本轮尚无候选版真机耗时。</p>
+<h2>两项改动</h2><ol><li>四卡、E112、512 个 chunk 时，把对齐的 2,048 B 前缀行按专家分给 AIV。每行由一个 warp 计算，32 个 lane 各处理连续 16 个 chunk，用 5 次 shuffle 合并段和。短元数据沿用原来的缓存行写入归属。新增计算不需要跨核同步。</li><li>对唯一正配额在远端的专家，直接计算目标副本槽位，按之前已登记的副本数确定槽位编号。只为真正拆到多个目的 rank 的专家保留逐 chunk 前缀和逐项位置。两项都保留原有分配顺序。</li></ol>
+<h2>原输入上能确定的工作量变化</h2><p>每卡 S=8192、K=16、总 E=112、seed=42。前缀项按每卡统计；进入逐项位置更新的路由按四卡共 524,288 项统计。</p>
+<div class="scroll"><table><tr><th>路由</th><th>前缀项 / 卡</th><th>逐项状态更新 / 四卡</th><th>移出慢分支</th></tr><tr><td>balanced</td><td>1,536 → 1,536</td><td>14,442 → 14,442</td><td>0</td></tr><tr><td>skewed</td><td>11,264 → 1,536</td><td>412,588 → 56,194</td><td>356,394</td></tr></table></div>
+<p>balanced 仍有 3 个拆分专家，收益需看并行扫描抵消了多少开销。skewed 的 19 个整迁专家可改走固定槽，3 个真正拆分的专家保留慢路径。这里的计数无法换算成微秒。</p>
+<h2>验证边界</h2><p>四个对照版本为当前 PR、仅前缀并行、仅整迁固定槽及组合候选。四份 Prefix 均已独立编译出 Ascend 3510 设备二进制。完整融合 kernel 尚无新二进制。本机原有前端分别缺少 DSB 或旧版 DTensor 接口。重建与环境 0 匹配的 eb60d7b 框架时，WSL 达到 90% 内存停止线，守护程序返回 92，同期系统记录 OOM，构建已停止。 CPU 回放检查输入摘要与五个输出，覆盖小网络 S1024/K4/E16 和大网络 S8192/K16/E112 的 balanced、skewed、extreme。warp 测试核对每个被使用的前缀项以及零配额副本占槽。CPU 检查无法覆盖真机跨核可见性。</p>
+<h2>性能验收</h2><p>已准备环境 0 的 qrun 脚本和环境 1 的独立四卡测试包。环境 1 已获准跑四卡，但 SSH 端口 10266 从 Windows 和 WSL 都在认证前超时，未能访问 task-submit。两台机器均未入队。计划让 PyPTO 四版交错轮换，每卡各取 32 轮同步墙钟和 stream event；原 DSL 在同一台机器的独立进程中使用相同输入。PR 仍为原提交，需等新的同机数字再判断是否符合 5% 劣化门限。</p>
+<p><a href="moonep_e112_prefix_candidate.json">验证摘要和输出散列</a> · <a href="moonep_e112_gap.html">上轮 PR 和 DSL 的真机分段计时</a></p></main></html>
