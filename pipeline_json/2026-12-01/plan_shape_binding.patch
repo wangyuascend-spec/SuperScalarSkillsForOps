@@ -1,0 +1,50 @@
+--- a/moonep_plan_latest_pro.py
++++ b/moonep_plan_latest_pro.py
+@@ -348,6 +348,30 @@
+         pl.system.dsb(scope=pl.MemDsb.DDR)
+ 
+ 
++def _plan_kernel(kernel):
++    """Reuse shape binding within this plan; retain JIT launch and exception metadata."""
++    from copy import copy
++    if not hasattr(kernel, "_bind_runtime_args") or not hasattr(kernel, "_shape_signature_spec"):
++        return kernel
++    local = copy(kernel)
++    bind = kernel._bind_runtime_args
++    slots = tuple(t.parameter_index for t in kernel._shape_signature_spec.tensors)
++    previous_key = previous_binding = None
++
++    def bind_if_changed(args):
++        nonlocal previous_key, previous_binding
++        # Include every tensor dimension and dtype; no address or tensor is retained.
++        tensors = (args[i] for i in slots)
++        key = tuple((t.shape, t.dtype) if isinstance(t, torch.Tensor) else type(t) for t in tensors)
++        if key != previous_key:
++            binding = bind(args)
++            previous_binding, previous_key = binding, key
++        return previous_binding
++
++    local._bind_runtime_args = bind_if_changed
++    return local
++
++
+ class LatestDistributedPlan:
+     """Latest single-home policy, one JIT launch and two intra-rank barriers.
+ 
+@@ -386,6 +410,7 @@
+         self.workers=default_workers if workers is None else workers
+         if not isinstance(self.workers,int) or not 1<=self.workers<=min(resident,56):
+             raise ValueError('workers exceed resident AIV cores or current acceptance-domain limit (experimental strict/trusted: 56)')
++        self._plan_kernel = _plan_kernel(moonep_local_latest_kernel if r == 1 else moonep_latest_kernel)
+         self.r,self.e,self.s,self.k=r,e,s,k
+         self.device=torch.device('npu',torch.npu.current_device())
+         self.stream=torch.npu.current_stream().npu_stream
+@@ -428,7 +453,7 @@
+             if self._epoch>=2**63-1: raise OverflowError('recreate Window before epoch wraps')
+             self._epoch+=1
+             b=self.buffers
+-            kernel=moonep_local_latest_kernel if self.r==1 else moonep_latest_kernel
++            kernel=self._plan_kernel
+             endpoint=0 if self.r==1 else self.win
+             kernel[None,self.workers](endpoint,b[0],tpe,topk,*b[1:],self.padded_tpe,self.padded_dem,self.hist_error,self.validation,self.workers,self._epoch,self._strict_mode)
+             return b[16],b[6],b[5],b[16],b[15],b[17]
