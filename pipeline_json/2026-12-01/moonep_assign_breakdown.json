@@ -2116,6 +2116,460 @@
       ]
     }
   },
+  "final_fence": {
+    "dsl-before": {
+      "wall_us": 381.552,
+      "wall_us_iqr": [
+        372.408,
+        391.542
+      ],
+      "event_us": 367.13,
+      "event_us_iqr": [
+        360.241,
+        377.791
+      ],
+      "dsl_blocks": [
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ]
+      ]
+    },
+    "pro": {
+      "wall_us": 398.087,
+      "wall_us_iqr": [
+        391.342,
+        419.101
+      ],
+      "event_us": 374.015,
+      "event_us_iqr": [
+        368.765,
+        393.069
+      ],
+      "mapping": [
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 2,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 4,
+          "chunk_count": 512,
+          "routes": 131072
+        }
+      ]
+    },
+    "dsl-after": {
+      "wall_us": 387.24,
+      "wall_us_iqr": [
+        377.476,
+        434.139
+      ],
+      "event_us": 379.58,
+      "event_us_iqr": [
+        373.8,
+        404.726
+      ],
+      "dsl_blocks": [
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ]
+      ]
+    },
+    "pro-mark": {
+      "wall_us": 407.466,
+      "wall_us_iqr": [
+        396.702,
+        437.159
+      ],
+      "event_us": 376.992,
+      "event_us_iqr": [
+        370.547,
+        402.605
+      ],
+      "mapping": [
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 2,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 4,
+          "chunk_count": 512,
+          "routes": 131072
+        }
+      ],
+      "device_us": {
+        "assign_entry_to_drain": 40.061,
+        "assign_entry_to_last_return": 40.048,
+        "last_return_to_last_tail": 0.012,
+        "max_local_return_to_tail": 0.013
+      }
+    }
+  },
+  "env0_final_stages": {
+    "base": {
+      "wall_us": 437.001,
+      "wall_us_iqr": [
+        429.885,
+        455.518
+      ],
+      "event_us": 418.253,
+      "event_us_iqr": [
+        411.094,
+        428.06
+      ],
+      "mapping": [
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 2,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 4,
+          "chunk_count": 512,
+          "routes": 131072
+        }
+      ]
+    },
+    "base-mark": {
+      "wall_us": 443.02,
+      "wall_us_iqr": [
+        434.532,
+        814.049
+      ],
+      "event_us": 423.292,
+      "event_us_iqr": [
+        410.668,
+        737.199
+      ],
+      "mapping": [
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 2,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 4,
+          "chunk_count": 512,
+          "routes": 131072
+        }
+      ],
+      "device_us": {
+        "assign_entry_to_drain": 52.925,
+        "assign_entry_to_last_return": 52.913,
+        "last_return_to_last_tail": 0.012,
+        "max_local_return_to_tail": 0.013
+      }
+    },
+    "candidate": {
+      "wall_us": 425.504,
+      "wall_us_iqr": [
+        418.799,
+        446.405
+      ],
+      "event_us": 394.899,
+      "event_us_iqr": [
+        388.371,
+        416.064
+      ],
+      "mapping": [
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 2,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 4,
+          "chunk_count": 512,
+          "routes": 131072
+        }
+      ]
+    },
+    "candidate-mark": {
+      "wall_us": 424.488,
+      "wall_us_iqr": [
+        417.993,
+        439.958
+      ],
+      "event_us": 398.265,
+      "event_us_iqr": [
+        393.122,
+        411.333
+      ],
+      "mapping": [
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 0,
+          "chunks_with_mixed": 0,
+          "mixed_routes": 0,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 2,
+          "chunk_count": 512,
+          "routes": 131072
+        },
+        {
+          "experts_requiring_prefix": 3,
+          "mixed_chunk_expert_pairs": 1,
+          "chunks_with_mixed": 1,
+          "mixed_routes": 4,
+          "chunk_count": 512,
+          "routes": 131072
+        }
+      ],
+      "device_us": {
+        "assign_entry_to_drain": 39.493,
+        "assign_entry_to_last_return": 39.481,
+        "last_return_to_last_tail": 0.012,
+        "max_local_return_to_tail": 0.013
+      }
+    },
+    "dsl-after": {
+      "wall_us": 455.464,
+      "wall_us_iqr": [
+        385.993,
+        846.902
+      ],
+      "event_us": 448.392,
+      "event_us_iqr": [
+        369.311,
+        829.574
+      ],
+      "dsl_blocks": [
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ]
+      ]
+    },
+    "dsl-before": {
+      "wall_us": 583.491,
+      "wall_us_iqr": [
+        383.255,
+        861.699
+      ],
+      "event_us": 550.567,
+      "event_us_iqr": [
+        380.087,
+        849.163
+      ],
+      "dsl_blocks": [
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ],
+        [
+          56,
+          128,
+          32,
+          56
+        ]
+      ]
+    }
+  },
+  "env1_final_job_notes": {
+    "task_20261201_021155_107945610439": "left queue without execution evidence",
+    "task_20261201_023421_142341332610": "completed, exit 0"
+  },
   "source_sha256": {
     "candidate_stages.py": "d028abff05a9b75e8c9f283dfe8b948e65d8e688e006d879b5ee79661b8bb377",
     "kernel_test.py": "df34e87dd6797d3f5b872500350528a04a68711cb55a242138bb3e68c43e757d",
@@ -2125,14 +2579,17 @@
     "env0": [
       "l00805731-moon-assign-07a8249b",
       "l00805731-moon-mixed-d028abff",
-      "l00805731-moon-mixed-confirm-1201"
+      "l00805731-moon-mixed-confirm-1201",
+      "l00805731-moon-stage-fence-9ae4dda"
     ],
     "env1": [
       "task_20261201_014408_71570529454",
       "task_20261201_014931_79195731244",
       "task_20261201_015407_86108214022",
       "task_20261201_020338_961675410",
-      "task_20261201_020530_9777625763"
+      "task_20261201_020530_9777625763",
+      "task_20261201_021155_107945610439",
+      "task_20261201_023421_142341332610"
     ]
   }
 }
