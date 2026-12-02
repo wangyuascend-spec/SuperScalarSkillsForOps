@@ -1,0 +1,188 @@
+{
+  "revision": "b4e6690869b43c66d337726b689d51dae9c94dd6",
+  "jobs": [
+    {
+      "task": "task_20261202_102424_18971401067",
+      "exit": 7,
+      "accepted": [
+        "PASS a 1024-balanced",
+        "PASS a 1024-skewed",
+        "PASS a 1024-extreme",
+        "PASS a 8192-balanced",
+        "PASS a 8192-skewed",
+        "PASS a 8192-extreme",
+        "PASS b 8192-extreme"
+      ],
+      "failed": [
+        "FAIL b 8192-skewed incomplete"
+      ]
+    },
+    {
+      "task": "task_20261202_102933_209388425636",
+      "exit": 7,
+      "accepted": [
+        "PASS b 8192-skewed"
+      ],
+      "failed": [
+        "FAIL b 8192-balanced incomplete"
+      ]
+    }
+  ],
+  "physical_devices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "same_input_and_all_five_outputs_as_archived_DSL": true,
+  "cases": {
+    "1024-balanced": {
+      "a": {
+        "kernel_p50_us": 64.5825,
+        "kernel_p90_us": 142.268,
+        "fastest_rank_p50_us": 31.633499999999998,
+        "rank_duration_spread_p50_us": 32.74199999999999,
+        "local_prelaunch_gap_spread_p50_us": 29.661,
+        "gap_to_kernel_spearman": 0.9901026392961877,
+        "longest_rank_vector_p50_us": 7.446,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102424_18971401067"
+      }
+    },
+    "1024-skewed": {
+      "a": {
+        "kernel_p50_us": 52.307500000000005,
+        "kernel_p90_us": 145.651,
+        "fastest_rank_p50_us": 18.04,
+        "rank_duration_spread_p50_us": 34.545,
+        "local_prelaunch_gap_spread_p50_us": 33.60199999999999,
+        "gap_to_kernel_spearman": 0.9827712609970675,
+        "longest_rank_vector_p50_us": 1.7875,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102424_18971401067"
+      }
+    },
+    "1024-extreme": {
+      "a": {
+        "kernel_p50_us": 55.206999999999994,
+        "kernel_p90_us": 241.736,
+        "fastest_rank_p50_us": 18.0485,
+        "rank_duration_spread_p50_us": 37.519999999999996,
+        "local_prelaunch_gap_spread_p50_us": 37.02900000000004,
+        "gap_to_kernel_spearman": 0.9798387096774194,
+        "longest_rank_vector_p50_us": 1.7934999999999999,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102424_18971401067"
+      }
+    },
+    "8192-balanced": {
+      "a": {
+        "kernel_p50_us": 110.17349999999999,
+        "kernel_p90_us": 169.657,
+        "fastest_rank_p50_us": 87.3805,
+        "rank_duration_spread_p50_us": 23.070500000000003,
+        "local_prelaunch_gap_spread_p50_us": 22.81050000000002,
+        "gap_to_kernel_spearman": 0.9842375366568915,
+        "longest_rank_vector_p50_us": 59.1945,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102424_18971401067"
+      }
+    },
+    "8192-skewed": {
+      "a": {
+        "kernel_p50_us": 147.591,
+        "kernel_p90_us": 258.971,
+        "fastest_rank_p50_us": 116.88550000000001,
+        "rank_duration_spread_p50_us": 30.825499999999998,
+        "local_prelaunch_gap_spread_p50_us": 29.05849999999998,
+        "gap_to_kernel_spearman": 0.9742461776780439,
+        "longest_rank_vector_p50_us": 60.076,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102424_18971401067"
+      },
+      "b": {
+        "kernel_p50_us": 152.12099999999998,
+        "kernel_p90_us": 712.919,
+        "fastest_rank_p50_us": 116.505,
+        "rank_duration_spread_p50_us": 35.6795,
+        "local_prelaunch_gap_spread_p50_us": 40.40650000000001,
+        "gap_to_kernel_spearman": 0.9926686217008798,
+        "longest_rank_vector_p50_us": 59.719,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102933_209388425636"
+      }
+    },
+    "8192-extreme": {
+      "a": {
+        "kernel_p50_us": 93.122,
+        "kernel_p90_us": 186.395,
+        "fastest_rank_p50_us": 62.0415,
+        "rank_duration_spread_p50_us": 31.022,
+        "local_prelaunch_gap_spread_p50_us": 31.94399999999999,
+        "gap_to_kernel_spearman": 0.966642228739003,
+        "longest_rank_vector_p50_us": 27.509999999999998,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102424_18971401067"
+      },
+      "b": {
+        "kernel_p50_us": 106.87700000000001,
+        "kernel_p90_us": 265.584,
+        "fastest_rank_p50_us": 61.9195,
+        "rank_duration_spread_p50_us": 44.7015,
+        "local_prelaunch_gap_spread_p50_us": 46.345999999999975,
+        "gap_to_kernel_spearman": 0.9849706744868035,
+        "longest_rank_vector_p50_us": 27.058,
+        "samples": 32,
+        "devices": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "task": "task_20261202_102424_18971401067"
+      }
+    }
+  }
+}
