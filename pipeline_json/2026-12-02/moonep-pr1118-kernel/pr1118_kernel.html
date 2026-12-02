@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoonEP PR !1118 的设备 kernel 耗时</title><style>
+:root{color-scheme:light;color:#192d38;background:#fafbf9}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:40px 28px 48px;
+font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.65}
+header{max-width:900px}h1,h2{color:#0c4747;line-height:1.25}h1{margin:.2em 0;font-size:clamp(27px,4vw,43px)}
+h2{font-size:23px;margin:1.55em 0 .35em}.meta{margin:0;color:#516971}.lead{font-size:20px;font-weight:650}
+p{max-width:95ch;margin:.65em 0}.note{padding:.55em 0 .55em 1em;border-left:3px solid #8ea8a6}
+.scroll{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;
+font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:9px 12px;border-bottom:1px solid #cfdedc;text-align:right}
+th:first-child,td:nth-child(2){text-align:left}thead th{background:#e8efed}tbody th{font-weight:550}
+details{margin:1.2em 0}summary{cursor:pointer;font-weight:650;color:#0c5552}details .scroll{margin:.7em 0}
+footer{display:flex;gap:1.5em;flex-wrap:wrap;margin-top:2.5em;padding-top:1.2em;border-top:1px solid #b9cccc}
+a{color:#145d63}@media(max-width:700px){body{padding:24px 14px}}@media print{body{max-width:none;padding:0}.scroll{overflow:visible}th,td{padding:4px}}
+</style><body><header><p class="meta">2026-12-02 · 环境 0 · 4 张 Ascend 950PR · 32 AIV</p><h1>MoonEP PR !1118 的设备 kernel 耗时</h1><p>提交 <code>b4e6690869b43c66d337726b689d51dae9c94dd6</code>。数据来自两个独立采集批次，各预热 3 轮、测量 32 轮，输入种子为 42。</p></header>
+<h2>四卡最慢 rank 的耗时（µs）</h2><p>每轮提取四张卡上 <code>moonep_latest_kernel</code> 的 msprof <code>Task Duration(us)</code>，选最大值，再在每批 32 轮中分别取 P50 和 P90。统计覆盖融合 kernel 内的通信、计算和等待，排除主机 JIT、提交和设备排队时间。</p>
+<div class="scroll"><table><thead><tr><th>每卡 S / K / 总 E</th><th>输入路由</th><th>首批 P50</th><th>首批 P90</th><th>复测 P50</th><th>复测 P90</th></tr></thead><tbody><tr><th>1024 / 4 / 16</th><td>balanced</td><td>80.90</td><td>687.97</td><td>252.27</td><td>380.32</td></tr><tr><th>1024 / 4 / 16</th><td>skewed</td><td>258.95</td><td>613.14</td><td>63.42</td><td>279.18</td></tr><tr><th>1024 / 4 / 16</th><td>extreme</td><td>60.18</td><td>112.55</td><td>57.41</td><td>324.37</td></tr><tr><th>8192 / 16 / 112</th><td>balanced</td><td>126.45</td><td>636.85</td><td>134.85</td><td>654.03</td></tr><tr><th>8192 / 16 / 112</th><td>skewed</td><td>162.19</td><td>483.35</td><td>347.23</td><td>461.48</td></tr><tr><th>8192 / 16 / 112</th><td>extreme</td><td>88.64</td><td>448.01</td><td>100.06</td><td>438.40</td></tr></tbody></table></div>
+<p>balanced 表示均衡路由，skewed 表示倾斜路由，extreme 表示极端集中路由。两批输入相同，分别启动进程。每批六个场景的四卡五项输出与连续复用校验均通过。</p>
+<p>小网络 balanced、skewed 和大网络 skewed 的两批 P50 相差超过一倍，其余三组两批 P50 相差小于 15%。两批结果单列，以保留采集窗口之间的波动。开跑前设备健康查询有 UB bus error 和 HBMA internal config error 告警，四卡冒烟通过。波动原因尚未确定。</p>
+<footer><a href="pr1118_kernel_rounds.csv.gz">下载当前 PR 的逐卡逐轮数据（CSV.gz）</a></footer></body></html>
