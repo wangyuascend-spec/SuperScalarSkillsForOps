@@ -101,7 +101,7 @@ def aggregate(raw):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board",type=Path,help="directory with csv/ and results/")
-    parser.add_argument("--repeat",type=Path,help="independent check on two small cases")
+    parser.add_argument("--repeat",type=Path,help="independent repeated collection for the available cases")
     args=parser.parse_args()
     dest=ROOT/"rounds.json.gz"
     if args.board:
