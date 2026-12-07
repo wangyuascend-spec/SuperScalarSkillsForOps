@@ -1,0 +1,197 @@
+[
+  {
+    "kind": "low",
+    "name": "!1118 b4e6690",
+    "day": "12-02 双批",
+    "n": 64,
+    "file": "kernel-time-env0-1202/",
+    "values": {
+      "1024-balanced": 225.832,
+      "1024-skewed": 78.94200000000001,
+      "1024-extreme": 58.899,
+      "8192-balanced": 132.119,
+      "8192-skewed": 165.23200000000003,
+      "8192-extreme": 94.162
+    }
+  },
+  {
+    "kind": "low",
+    "name": "!1118 b4e6690",
+    "day": "12-03 首测",
+    "n": 64,
+    "file": "env0-kernel-1203/rounds.csv.gz",
+    "values": {
+      "1024-balanced": 68.225,
+      "1024-skewed": 64.82,
+      "1024-extreme": 122.275,
+      "8192-balanced": 229.332,
+      "8192-skewed": 144.6685,
+      "8192-extreme": 92.702
+    }
+  },
+  {
+    "kind": "low",
+    "name": "!1118 b4e6690",
+    "day": "12-03 复测",
+    "n": 64,
+    "file": "env0-kernel-1203-retest/rounds.csv.gz",
+    "values": {
+      "1024-balanced": 77.8655,
+      "1024-extreme": 67.4615,
+      "1024-skewed": 116.886,
+      "8192-balanced": 123.6155,
+      "8192-extreme": 122.52349999999998,
+      "8192-skewed": 157.666
+    }
+  },
+  {
+    "kind": "low",
+    "name": "!1118 b4e6690",
+    "day": "12-04 三方",
+    "n": 96,
+    "file": "reports/moonep-clean-3way-20261204/metrics.json",
+    "values": {
+      "1024-balanced": 84.411,
+      "1024-skewed": 58.362,
+      "1024-extreme": 57.842,
+      "8192-balanced": 120.656,
+      "8192-skewed": 147.8435,
+      "8192-extreme": 90.5015
+    }
+  },
+  {
+    "kind": "public",
+    "name": "公开入口快照 12-04",
+    "day": "12-04 三方",
+    "n": 96,
+    "file": "reports/moonep-clean-3way-20261204/metrics.json",
+    "values": {
+      "1024-balanced": 103.1025,
+      "1024-skewed": 84.0285,
+      "1024-extreme": 105.538,
+      "8192-balanced": 314.803,
+      "8192-skewed": 238.889,
+      "8192-extreme": 141.684
+    }
+  },
+  {
+    "kind": "public",
+    "name": "!1190 6110318",
+    "day": "12-04 注册窗口对照",
+    "n": 96,
+    "file": "reports/moonep-pr1190-mc2-board-20261204/verified/metrics-pooled.json",
+    "values": {
+      "1024-balanced": 309.3765,
+      "1024-skewed": 83.85849999999999,
+      "1024-extreme": 69.803,
+      "8192-balanced": 157.514,
+      "8192-skewed": 185.2475,
+      "8192-extreme": 112.3535
+    }
+  },
+  {
+    "kind": "public",
+    "name": "!1190 42d1824",
+    "day": "12-04 注册窗口对照",
+    "n": 96,
+    "file": "reports/moonep-pr1190-mc2-board-20261204/verified/metrics-pooled.json",
+    "values": {
+      "1024-balanced": 211.449,
+      "1024-skewed": 182.66,
+      "1024-extreme": 204.1135,
+      "8192-balanced": 305.7655,
+      "8192-skewed": 254.30599999999998,
+      "8192-extreme": 226.13
+    }
+  },
+  {
+    "kind": "public",
+    "name": "!1190 bac57ac",
+    "day": "12-07 上一版对照",
+    "n": 64,
+    "file": "reports/moonep-pr1202-38664a9/env0-fixed/",
+    "values": {
+      "1024-balanced": 206.0485,
+      "1024-skewed": 74.12299999999999,
+      "1024-extreme": 70.042,
+      "8192-balanced": 271.4615,
+      "8192-skewed": 274.3385,
+      "8192-extreme": 238.548
+    }
+  },
+  {
+    "kind": "public",
+    "name": "!1202 1f3fd1f",
+    "day": "12-07 上一版对照",
+    "n": 64,
+    "file": "reports/moonep-pr1202-38664a9/env0-fixed/",
+    "values": {
+      "1024-balanced": 248.72299999999998,
+      "1024-skewed": 166.731,
+      "1024-extreme": 201.678,
+      "8192-balanced": 246.39999999999998,
+      "8192-skewed": 328.03,
+      "8192-extreme": 203.46050000000002
+    }
+  },
+  {
+    "kind": "public",
+    "name": "!1202 1f3fd1f",
+    "day": "12-07 DSL 直测",
+    "n": 64,
+    "file": "reports/moonep-pr1202-38664a9/moonep-1202-vs-cannbot-dsl-samples.json",
+    "values": {
+      "1024-balanced": 200.098,
+      "1024-skewed": 202.8085,
+      "1024-extreme": 171.33350000000002,
+      "8192-balanced": 252.645,
+      "8192-skewed": 299.3315,
+      "8192-extreme": 218.43
+    }
+  },
+  {
+    "kind": "public",
+    "name": "!1202 1f3fd1f",
+    "day": "12-07 最新配对",
+    "n": 64,
+    "file": "reports/moonep-pr1202-38664a9/perf-712fa7c/main-kernel-p50.tsv",
+    "values": {
+      "1024-balanced": 208.492,
+      "1024-skewed": 152.94,
+      "1024-extreme": 172.272,
+      "8192-balanced": 273.675,
+      "8192-skewed": 271.173,
+      "8192-extreme": 210.883
+    }
+  },
+  {
+    "kind": "current",
+    "name": "!1202 712fa7c",
+    "day": "12-07 最新配对",
+    "n": 64,
+    "file": "reports/moonep-pr1202-38664a9/perf-712fa7c/main-kernel-p50.tsv",
+    "values": {
+      "1024-balanced": 218.661,
+      "1024-skewed": 90.87,
+      "1024-extreme": 184.242,
+      "8192-balanced": 274.788,
+      "8192-skewed": 263.175,
+      "8192-extreme": 133.266
+    }
+  },
+  {
+    "kind": "dsl",
+    "name": "cannbot DSL 0.8.4",
+    "day": "12-07 最新配对",
+    "n": 64,
+    "file": "reports/moonep-pr1202-38664a9/perf-712fa7c/main-kernel-p50.tsv",
+    "values": {
+      "1024-balanced": 136.105,
+      "1024-skewed": 124.83,
+      "1024-extreme": 215.685,
+      "8192-balanced": 151.982,
+      "8192-skewed": 203.995,
+      "8192-extreme": 159.516
+    }
+  }
+]
